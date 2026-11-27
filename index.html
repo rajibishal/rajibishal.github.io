@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rajib Bishal: Observability Engineer working with Datadog and AppDynamics, building AI/ML and full-stack projects.">
+<meta property="og:title" content="Rajib Bishal · Observability Engineer">
+<meta property="og:description" content="Observability, AI/ML and full-stack projects.">
+<style>html{scroll-behavior:smooth}body{margin:0}img{max-width:100%}</style>
+<title>Rajib Bishal · Observability Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a portfolio read like an observability console. The hero is a trace of the person, projects are services, experience is a timeline. */
+:root {
+  --bg: #0c1117;
+  --surface: #131a23;
+  --raise: #1a2330;
+  --line: #243041;
+  --fg: #e6ecf2;
+  --muted: #8a99ab;
+  --accent: #4fd1c5;
+  --accent-ink: #062521;
+  --amber: #f2b45a;
+  --rose: #f2788a;
+  --ok: #5ad39a;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f5f7f9; --surface: #ffffff; --raise: #eef2f5; --line: #d8e0e7;
+    --fg: #0f1a24; --muted: #566577; --accent: #0f8f84; --accent-ink: #ffffff;
+    --amber: #b06c0c; --rose: #c43a52; --ok: #1d8a57; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f5f7f9; --surface: #ffffff; --raise: #eef2f5; --line: #d8e0e7;
+  --fg: #0f1a24; --muted: #566577; --accent: #0f8f84; --accent-ink: #ffffff;
+  --amber: #b06c0c; --rose: #c43a52; --ok: #1d8a57; color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 1rem/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+.eyebrow { font: 500 .75rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.brand { font: 500 .9rem var(--f-mono); color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2.4s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 48px 72px; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; margin-block: 14px 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.1rem; max-width: 34em; margin: 0 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { font: 600 .95rem var(--f-body); padding: 12px 20px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: transparent; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { border-color: var(--accent); }
+
+/* Trace waterfall */
+.trace { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0; }
+.trace-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); font: .78rem var(--f-mono); color: var(--muted); flex-wrap: wrap; }
+.trace-head b { color: var(--fg); font-weight: 500; }
+.spans { padding: 10px 18px 18px; display: grid; gap: 8px; }
+.ruler { display: flex; justify-content: space-between; font: .68rem var(--f-mono); color: var(--muted); padding-left: 40%; font-variant-numeric: tabular-nums; }
+.span { display: grid; grid-template-columns: 40% 1fr; align-items: center; font: .78rem var(--f-mono); }
+.span .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 10px; }
+.span .name i { font-style: normal; color: var(--muted); }
+.track { position: relative; height: 18px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
+.bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; transform-origin: left; animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes grow { from { transform: scaleX(.15); opacity: .5; } to { transform: scaleX(1); opacity: 1; } }
+.c-a { background: var(--accent); } .c-b { background: var(--amber); } .c-c { background: var(--rose); }
+.trace-foot { display: flex; gap: 18px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--line); font: .75rem var(--f-mono); color: var(--muted); }
+.trace-foot span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: currentColor; }
+.k-a { color: var(--accent); } .k-b { color: var(--amber); } .k-c { color: var(--rose); }
+
+/* Sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
+
+/* About + stats */
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+.about > * { min-width: 0; }
+.about p { margin: 0 0 16px; max-width: 62ch; }
+.stats { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; align-self: start; }
+.stat { background: var(--surface); padding: 16px 18px; display: grid; gap: 2px; }
+.stat .v { font: 700 1.5rem var(--f-display); font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: .88rem; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; align-content: start; }
+.skill h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+.skill h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
+.skill p { margin: 0; color: var(--muted); font-size: .92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.tags li { font: .75rem var(--f-mono); padding: 4px 8px; border-radius: 4px; background: var(--raise); color: var(--fg); }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; grid-template-rows: auto auto 1fr auto; }
+.proj:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.proj-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.svc { font: .75rem var(--f-mono); color: var(--muted); }
+.chip { font: 500 .7rem var(--f-mono); padding: 3px 8px; border-radius: 999px; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: .06em; }
+.chip.ok { color: var(--ok); } .chip.win { color: var(--amber); }
+.proj h3 { font-size: 1.35rem; }
+.proj p { margin: 0; color: var(--muted); font-size: .95rem; }
+.proj-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px dashed var(--line); }
+.year { font: .75rem var(--f-mono); color: var(--muted); }
+
+/* Experience timeline */
+.side-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+.side-grid > * { min-width: 0; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.tl { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding-block: 18px; border-bottom: 1px dashed var(--line); }
+.tl:first-child { padding-top: 0; }
+.tl:last-child { border-bottom: 0; }
+.tl > * { min-width: 0; }
+.tl .when { font: .8rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 4px; }
+.tl h3 { font-size: 1.15rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tl .org { color: var(--muted); font-size: .95rem; }
+.tl p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; max-width: 62ch; }
+.now { font: 500 .68rem var(--f-mono); color: var(--ok); border: 1px solid currentColor; border-radius: 999px; padding: 2px 7px; text-transform: uppercase; letter-spacing: .06em; }
+.side h3 { font: 500 .75rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.side ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+.side li { font-size: .95rem; line-height: 1.4; }
+.side li span { display: block; color: var(--muted); font-size: .82rem; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.contact > * { min-width: 0; }
+.contact h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; letter-spacing: -.02em; }
+.links { display: grid; gap: 10px; }
+.link-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-family: var(--f-mono); font-size: .88rem; color: var(--fg); text-decoration: none; }
+a.link-row:hover { border-color: var(--accent); }
+.link-row > div { min-width: 0; }
+.link-row .lbl { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.link-row .val { overflow-wrap: anywhere; }
+.copy { font: 500 .75rem var(--f-mono); background: var(--raise); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; flex: none; }
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font: .78rem var(--f-mono); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, .about, .contact, .side-grid { grid-template-columns: 1fr; gap: 32px; }
+  .skills, .projects { grid-template-columns: 1fr; }
+  .hero { padding-block: 24px 48px; }
+}
+@media (max-width: 560px) { .tl { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 480px) {
+  nav { display: none; }
+  .ruler, .span { font-size: .66rem; }
+  .ruler { padding-left: 46%; } .span { grid-template-columns: 46% 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .bar, .live { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><span class="live" aria-hidden="true"></span>rajibbishal</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Observability Engineer · AI/ML · Full stack</span>
+        <h1>Rajib Bishal.<br>I help systems <em>explain themselves.</em></h1>
+        <p class="lede">Observability Engineer at QualityKiosk Technologies, working on monitoring, troubleshooting and incident management with Datadog and AppDynamics. I also build machine-learning projects and full-stack web apps.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <figure class="trace" aria-label="A trace waterfall describing my work, drawn as spans">
+        <div class="trace-head">
+          <span>trace <b>GET /rajib-bishal</b></span>
+          <span>env:prod · 182 ms · <span style="color:var(--ok)">200 OK</span></span>
+        </div>
+        <div class="spans">
+          <div class="ruler" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200ms</span></div>
+          <div class="span"><span class="name">engineer.handle</span><div class="track"><div class="bar c-a" style="left:0;width:91%"></div></div></div>
+          <div class="span"><span class="name"><i>├</i> datadog.monitor</span><div class="track"><div class="bar c-a" style="left:2%;width:30%;animation-delay:.1s"></div></div></div>
+          <div class="span"><span class="name"><i>│ └</i> incident.triage</span><div class="track"><div class="bar c-a" style="left:14%;width:18%;animation-delay:.18s"></div></div></div>
+          <div class="span"><span class="name"><i>├</i> ml.train_model</span><div class="track"><div class="bar c-b" style="left:33%;width:30%;animation-delay:.26s"></div></div></div>
+          <div class="span"><span class="name"><i>│ └</i> tf.predict</span><div class="track"><div class="bar c-b" style="left:46%;width:14%;animation-delay:.34s"></div></div></div>
+          <div class="span"><span class="name"><i>└</i> flask.ship_app</span><div class="track"><div class="bar c-c" style="left:62%;width:28%;animation-delay:.42s"></div></div></div>
+        </div>
+        <figcaption class="trace-foot"><span class="k-a">observability</span><span class="k-b">ai / ml</span><span class="k-c">full stack</span></figcaption>
+      </figure>
+    </div>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="sec-head"><div><span class="eyebrow">About</span><h2 id="about-h">Signals in, answers out</h2></div></div>
+      <div class="about">
+        <div>
+          <p>I'm an Observability Engineer at QualityKiosk Technologies, based in India. My day-to-day is application monitoring with Datadog and AppDynamics, application support, and tracking down the cause when something breaks in production.</p>
+          <p>I graduated with a B.Tech in Computer Science and Engineering from Galgotias University in 2025. Along the way I built machine-learning projects with TensorFlow and Flask, including an AI smart-farming platform that placed in the top 5 at the Hack with Delhi hackathon.</p>
+          <p>I like problems that sit between code and operations: understanding how software behaves once it's running, and building tools that make that easier to see.</p>
+        </div>
+        <div class="stats" aria-label="At a glance">
+          <div class="stat"><span class="v">Top 5</span><span class="l">Hack with Delhi hackathon, 2024</span></div>
+          <div class="stat"><span class="v">3 × AWS</span><span class="l">AWS Academy: Cloud Foundations, Data Engineering, ML Foundations</span></div>
+          <div class="stat"><span class="v">1 paper</span><span class="l">EmotionSense: A New Era of Emotion Recognition</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="sec-head"><div><span class="eyebrow">Skills</span><h2 id="skills-h">Where the time goes</h2></div></div>
+      <div class="skills">
+        <article class="skill" style="--dot:var(--accent)">
+          <h3>Observability</h3>
+          <p>Monitoring applications, troubleshooting production issues and handling incidents.</p>
+          <ul class="tags"><li>Datadog</li><li>AppDynamics</li><li>Application support</li><li>Incident management</li><li>Troubleshooting</li><li>Linux</li><li>AWS</li></ul>
+        </article>
+        <article class="skill" style="--dot:var(--amber)">
+          <h3>AI / ML</h3>
+          <p>Training models for image recognition and prediction, and putting them behind real apps.</p>
+          <ul class="tags"><li>Python</li><li>TensorFlow</li><li>Machine learning</li><li>Image recognition</li><li>Jupyter</li></ul>
+        </article>
+        <article class="skill" style="--dot:var(--rose)">
+          <h3>Full stack</h3>
+          <p>Web apps from database to front end, plus Android apps in Kotlin.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Flask</li><li>MySQL</li><li>MongoDB</li><li>Kotlin</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="sec-head">
+        <div><span class="eyebrow">Projects</span><h2 id="projects-h">Things I've built</h2></div>
+        <a class="eyebrow" href="https://github.com/rajibishal" target="_blank" rel="noopener" style="text-decoration:none;color:var(--accent)">All code on GitHub ↗</a>
+      </div>
+      <div class="projects">
+        <article class="proj">
+          <div class="proj-top"><span class="svc">service:ai-smart-farming</span><span class="chip win">top 5 · hackathon</span></div>
+          <h3>AI Smart Farming</h3>
+          <p>A smart-agriculture website with built-in predictors for crops, crop prices, fertilizer and plant disease, plus a translator and an AI chatbot. Finalist at Hack with Delhi 2024.</p>
+          <div class="proj-meta"><ul class="tags"><li>Flask</li><li>Python</li><li>Machine learning</li><li>MongoDB</li></ul><span class="year">2024</span></div>
+        </article>
+        <article class="proj">
+          <div class="proj-top"><span class="svc">service:fashion-recommender</span><span class="chip ok">shipped</span></div>
+          <h3>Fashion Recommendation System</h3>
+          <p>An image-recognition model that identifies fashion items such as men's and women's wear, footwear, purses and bags, and recommends similar items.</p>
+          <div class="proj-meta"><ul class="tags"><li>TensorFlow</li><li>Python</li><li>AI</li></ul><span class="year">2023</span></div>
+        </article>
+        <article class="proj">
+          <div class="proj-top"><span class="svc">paper:emotionsense</span><span class="chip ok">published</span></div>
+          <h3>EmotionSense</h3>
+          <p>A published paper, <i>EmotionSense: A New Era of Emotion Recognition</i>, on recognising human emotions with machine learning.</p>
+          <div class="proj-meta"><ul class="tags"><li>Machine learning</li><li>Research</li></ul><span class="year">Publication</span></div>
+        </article>
+        <article class="proj">
+          <div class="proj-top"><span class="svc">service:portfolio-v1</span><span class="chip ok">shipped</span></div>
+          <h3>Portfolio Website</h3>
+          <p>My first personal portfolio site, built by hand with HTML5, CSS and Bootstrap.</p>
+          <div class="proj-meta"><ul class="tags"><li>HTML</li><li>CSS</li><li>Bootstrap</li></ul><span class="year">2022</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <div class="sec-head"><div><span class="eyebrow">Experience</span><h2 id="exp-h">Uptime so far</h2></div></div>
+      <div class="side-grid">
+        <ol class="timeline">
+          <li class="tl"><span class="when">Jun 2026 – now</span><div><h3>Observability Engineer <span class="now">current</span></h3><div class="org">QualityKiosk Technologies · India</div><p>Application monitoring with Datadog and AppDynamics, technical troubleshooting, application support and incident management.</p></div></li>
+          <li class="tl"><span class="when">Dec 2024 – Mar 2025</span><div><h3>Web Development Intern</h3><div class="org">Barrack's Buddy · Panipat, Haryana</div></div></li>
+          <li class="tl"><span class="when">Oct 2023 – Nov 2023</span><div><h3>Web Developer Intern</h3><div class="org">BharatIntern · Remote</div><p>Built web development projects.</p></div></li>
+          <li class="tl"><span class="when">Sep 2023 – Oct 2023</span><div><h3>Python Developer</h3><div class="org">CodSoft · Remote</div><p>Built projects in Python.</p></div></li>
+        </ol>
+        <div class="side">
+          <h3>Education</h3>
+          <ul>
+            <li>B.Tech, Computer Science and Engineering<span>Galgotias University, Greater Noida · 2021 – 2025</span></li>
+          </ul>
+          <h3>Certifications &amp; courses</h3>
+          <ul>
+            <li>AWS Academy Graduate: Cloud Foundations</li>
+            <li>AWS Academy Graduate: Data Engineering</li>
+            <li>AWS Academy Graduate: Machine Learning Foundations</li>
+            <li>Android App Development with Kotlin<span>Google</span></li>
+            <li>Academic Process Mining Fundamentals</li>
+          </ul>
+          <h3>Achievements</h3>
+          <ul>
+            <li>Top 5, Hack with Delhi Hackathon<span>2024 · G.L. Bajaj Institute</span></li>
+            <li>Prequalifier, Smart India Hackathon<span>Galgotias University</span></li>
+            <li>4 gold medals, Science Olympiad Foundation (IMO, IEO)<span>2020 and 2021</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="contact">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-h">Have a system that needs better signals?</h2>
+          <p class="lede" style="margin-top:16px">I'm open to opportunities in observability, SRE and ML engineering, and to interesting side projects. Email is the fastest way to reach me.</p>
+        </div>
+        <div class="links">
+          <div class="link-row"><div><div class="lbl">Email</div><div class="val" id="email">rajibbishal2903@gmail.com</div></div><button class="copy" id="copy-email" type="button">Copy</button></div>
+          <a class="link-row" href="https://github.com/rajibishal" target="_blank" rel="noopener"><div><div class="lbl">GitHub</div><div class="val">github.com/rajibishal</div></div><span aria-hidden="true">↗</span></a>
+          <a class="link-row" href="https://www.linkedin.com/in/rajibbishal" target="_blank" rel="noopener"><div><div class="lbl">LinkedIn</div><div class="val">linkedin.com/in/rajibbishal</div></div><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Rajib Bishal · India</span><span>status: all systems operational</span></footer>
+</div>
+
+<script>
+document.getElementById('copy-email').addEventListener('click', function () {
+  var btn = this, el = document.getElementById('email'), text = el.textContent;
+  function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected');
+  }
+  try { navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback); }
+  catch (e) { fallback(); }
+});
+</script>
+</body>
+</html>
